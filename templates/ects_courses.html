@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}ECTS по курсах{% endblock %}
+{% block content %}
+<h1>Кількість оцінок за шкалою ECTS по курсах</h1>
+<table border="1" cellpadding="5">
+  <tr>
+    <th>Курс</th>
+    <th>Семестр</th>
+    <th>ECTS</th>
+    <th>Кількість</th>
+  </tr>
+  {% for r in rows %}
+  <tr>
+    <td>{{ r['course_title'] }}</td>
+    <td>{{ r['semester'] }}</td>
+    <td>{{ r['ects'] }}</td>
+    <td>{{ r['grade_count'] }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="4">Оцінок немає.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

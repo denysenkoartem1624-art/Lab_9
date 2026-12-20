@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Оцінки студентів{% endblock %}</title>
+</head>
+<body>
+  <nav>
+    <a href="{{ url_for('grades_list') }}">Усі оцінки</a> |
+    <a href="{{ url_for('students_list') }}">Студенти</a> |
+    <a href="{{ url_for('courses_list') }}">Курси</a> |
+    <a href="{{ url_for('grade_create') }}">Додати оцінку</a> |
+    <a href="{{ url_for('stats_averages') }}">Середній бал</a> |
+    <a href="{{ url_for('stats_ects_courses') }}">ECTS по курсах</a> |
+    <a href="{{ url_for('stats_ects_students') }}">ECTS по студентах</a>
+  </nav>
+  <hr>
+  {% block content %}{% endblock %}
+</body>
+</html>

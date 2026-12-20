@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Середній бал по курсах{% endblock %}
+{% block content %}
+<h1>Середній бал і кількість оцінок по курсах</h1>
+<table border="1" cellpadding="5">
+  <tr>
+    <th>Курс</th>
+    <th>Семестр</th>
+    <th>Середній бал</th>
+    <th>Кількість оцінок</th>
+  </tr>
+  {% for r in rows %}
+  <tr>
+    <td><a href="{{ url_for('course_rating', course_id=r['id']) }}">{{ r['course_title'] }}</a></td>
+    <td>{{ r['semester'] }}</td>
+    <td>{% if r['average_score'] is none %}Оцінок немає{% else %}{{ r['average_score'] }}{% endif %}</td>
+    <td>{{ r['grade_count'] }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="4">Курсів не знайдено.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

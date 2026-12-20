@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Оцінки студента{% endblock %}
+{% block content %}
+<h1>Оцінки: {{ student['name'] }}</h1>
+<table border="1" cellpadding="5">
+  <tr>
+    <th>ID</th>
+    <th>Курс</th>
+    <th>Семестр</th>
+    <th>Бал</th>
+    <th>Дії</th>
+  </tr>
+  {% for g in grades %}
+  <tr>
+    <td>{{ g['id'] }}</td>
+    <td><a href="{{ url_for('course_rating', course_id=g['course_id']) }}">{{ g['course_title'] }}</a></td>
+    <td>{{ g['semester'] }}</td>
+    <td>{{ g['value'] }}</td>
+    <td>
+      <a href="{{ url_for('grade_edit', grade_id=g['id']) }}">Редагувати</a>
+      <a href="{{ url_for('grade_delete', grade_id=g['id']) }}">Видалити</a>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5">У цього студента ще немає оцінок.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

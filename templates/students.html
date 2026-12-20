@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Список студентів{% endblock %}
+{% block content %}
+<h1>Студенти</h1>
+<ul>
+  {% for s in students %}
+    <li><a href="{{ url_for('student_grades', student_id=s['id']) }}">{{ s['name'] }}</a></li>
+  {% else %}
+    <li>Студентів не знайдено.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

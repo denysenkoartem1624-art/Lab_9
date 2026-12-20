@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Список курсів{% endblock %}
+{% block content %}
+<h1>Курси</h1>
+<ul>
+  {% for c in courses %}
+    <li>
+      {{ c['title'] }} (семестр {{ c['semester'] }}) —
+      <a href="{{ url_for('course_rating', course_id=c['id']) }}">Рейтинг</a>
+    </li>
+  {% else %}
+    <li>Курсів не знайдено.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

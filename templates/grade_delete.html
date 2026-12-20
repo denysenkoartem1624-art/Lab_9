@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Видалення оцінки{% endblock %}
+{% block content %}
+<h1>Видалити оцінку?</h1>
+<p>ID оцінки: {{ grade['id'] }}, бал: {{ grade['value'] }}</p>
+<form method="post">
+  <button type="submit">Так, видалити</button>
+  <a href="{{ url_for('student_grades', student_id=grade['id_student']) }}">Скасувати</a>
+</form>
+{% endblock %}
