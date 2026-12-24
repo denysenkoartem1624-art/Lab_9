@@ -1,3 +1,4 @@
+import os
 import secrets
 import sqlite3
 from functools import wraps
@@ -9,14 +10,18 @@ from flask import Flask, abort, g, redirect, render_template, request, url_for
 from werkzeug.security import check_password_hash
 
 app = Flask(__name__)
-app.config['DATABASE'] = Path(app.root_path) / 'points.db'
+
+storage_dir = Path(
+    os.getenv("DATA_DIR", str(Path(__file__).resolve().parent / "instance"))
+).resolve()
+storage_dir.mkdir(parents=True, exist_ok=True)
+app.config["DATABASE"] = str(storage_dir / "app.sqlite3")
 
 COOKIE_NAME = 'session_id'
 SESSION_TTL = 30 * 60
 sessions = {}
 sessions_lock = RLock()
 
-# Лише для локального навчального HTTP; для HTTPS задайте True.
 app.config['SESSION_COOKIE_SECURE'] = False
 
 
@@ -26,7 +31,7 @@ def get_db():
         options = {'isolation_level': 'DEFERRED'}
         if hasattr(sqlite3, 'LEGACY_TRANSACTION_CONTROL'):
             options['autocommit'] = sqlite3.LEGACY_TRANSACTION_CONTROL
-        db = sqlite3.connect(path.as_uri() + '?mode=rw', uri=True, **options)
+        db = sqlite3.connect(path.as_uri() + '?mode=rwc', uri=True, **options)
         try:
             db.row_factory = sqlite3.Row
             db.execute('PRAGMA foreign_keys = ON')
@@ -431,4 +436,7 @@ def stats_ects_students():
 
 
 if __name__ == '__main__':
-    app.run(debug=True, use_reloader=False)
+    port = int(os.getenv('PORT', '5000'))
+    if not 1 <= port <= 65535:
+        raise ValueError('PORT має належати діапазону 1-65535')
+    app.run(host='0.0.0.0', port=port, debug=False, use_reloader=False)
